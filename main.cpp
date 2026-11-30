@@ -1,6 +1,7 @@
 #include <iostream>
 #include "dynamic.hpp"
 #include "greed.hpp"
+#include <algorithm>
 #include <vector>
 #include <fstream>
 #include <string>
@@ -9,6 +10,8 @@ using namespace std;
 
 bool readCapacity(const string& filename, int& capacity);
 bool readValues(const string& filename, vector<int> &values);
+int dpMax(vector<vector<int>> &dp, const vector<int> &weights, const vector<int> &values, int capacity, int &operations);
+vector<int> backtrack(const vector<vector<int>> &dp, const vector<int> &weights, int capacity);
 int main(int argc, char *argv[]){
 
     if(argc != 2){
@@ -35,10 +38,12 @@ int main(int argc, char *argv[]){
     if (!readValues(filePrefix + "_v.txt", values)) {
         return 1;
     }
-    
+
     if (weights.size() != values.size()) {
         return 2;
     }
+
+    
 
     cout << "File containing the capacity, weights, and values are: " 
          << filePrefix << "_c.txt, " 
@@ -46,6 +51,21 @@ int main(int argc, char *argv[]){
          << filePrefix << "_v.txt\n";
     cout << "Knapsack capacity = " << capacity
          << ". Total number of items = " << values.size() << endl;
+         
+    int operations = 0;
+    vector<vector<int>> dp(values.size() + 1, vector<int>(capacity + 1, 0));
+    int max = dpMax(dp, weights, values, capacity, operations);
+    vector<int> bestItems = backtrack(dp, weights, capacity);
+    cout << "(1a) Traditional Dynamic Programming Optimal value: " << max << endl;
+    cout << "(1a) Traditional Dynamic Programming Optimal subset: {";
+    for (int i = 0; i < bestItems.size() - 1; i++) {
+        cout << bestItems[i]; 
+        if (i < bestItems.size() - 1) {
+            cout << ", ";
+        } 
+    }
+    cout << "}\n";
+    cout << "(1a) Traditional Dynamic Programming Total Basic Ops: " << operations << endl << endl;
 
     return 0;
 }
@@ -84,4 +104,50 @@ bool readValues(const string &filename, vector<int> &values) {
         values.push_back(temp);
     }
     return file.eof();
+}
+
+int dpMax(vector<vector<int>> &dp, const vector<int> &weights, const vector<int> &values, int capacity, int & operations) {
+    int dimension = dp.size();
+    operations = 0;
+
+    for (int item = 1; item < dimension; item++) {
+        for (int curCapacity = 1; curCapacity <= capacity; curCapacity++) {
+            // Object exceeds knapsack capacity; item is 1 idx while weight & value is 0 idx
+            if (weights[item - 1] > curCapacity) {
+                dp[item][curCapacity] = dp[item - 1][curCapacity];
+            }
+            else {
+                // Compare current value + max value with remaining capacity to max value without item
+                dp[item][curCapacity] = max(values[item - 1] + dp[item - 1][curCapacity - weights[item - 1]],
+                                            dp[item - 1][curCapacity]);
+                operations++;
+            }
+        }
+    }
+    return dp[dimension - 1][capacity];
+}
+
+vector<int> backtrack(const vector<vector<int>> &dp, const vector<int> &weights, int capacity){
+    int dimension = dp.size();
+    int curCapacity = capacity;
+    vector<int> bestItems;
+    
+    for (int i = dimension - 1; i > 0 && curCapacity > 0;) {
+        // Object not taken
+        if (dp[i][curCapacity] == dp[i - 1][curCapacity]) {
+            i--;
+        }
+        else {
+            curCapacity -= weights[i - 1];
+            bestItems.push_back(i);
+            i--;
+        }
+
+    }
+
+    int noItems = bestItems.size();
+    for (int i = 0; i < bestItems.size() / 2; i++) {
+        swap(bestItems[i], bestItems[noItems - i - 1]);
+    }
+    return bestItems;
 }
