@@ -5,7 +5,7 @@
 
 Traditional::Traditional(const vector<int>& values, const vector<int>& weights, int capacity):
                         values_(values), weights_(weights), capacity_(capacity), 
-                        itemCount_(static_cast<int>(values.size())), table_(itemcount_ + 1, vector<int>(capacity_ + 1, 0)), basicOperations_(0)
+                        itemCount_(static_cast<int>(values.size())), table_(itemCount_ + 1, vector<int>(capacity_ + 1, 0)), basicOperations_(0)
 {
 
     if(values_.size() != weights_.size()) { 
@@ -19,7 +19,7 @@ Traditional::Traditional(const vector<int>& values, const vector<int>& weights, 
 
 MemoryBased::MemoryBased(const vector<int>& values, const vector<int>& weights, int capacity):
                         values_(values), weights_(weights), capacity_(capacity), 
-                        itemCount_(static_cast<int>(values.size())), table_(itemcount_ + 1, vector<int>(capacity_ + 1, -1)), basicOperations_(0)
+                        itemCount_(static_cast<int>(values.size())), table_(itemCount_ + 1, vector<int>(capacity_ + 1, -1)), basicOperations_(0)
 {
 
     if(values_.size() != weights_.size()) { 
@@ -64,4 +64,94 @@ HashEfficient::~HashEfficient(){
             current = next;
         }
     }
+}
+
+KnapsackResult Traditional::solve(){
+    basicOperations_ = 0;
+
+    for (int item = 1; item <= itemCount_; item++) {
+        for (int currentCapacity = 1; currentCapacity <= capacity_; currentCapacity++) {
+            basicOperations_++;
+
+            if (weights_[item - 1] > currentCapacity) {
+                table_[item][currentCapacity] = table_[item - 1][currentCapacity];
+            } else {
+                int withoutItem = table_[item - 1][currentCapacity];
+
+                int withItem =
+                    values_[item - 1] + table_[item - 1][currentCapacity - weights_[item - 1]];
+                    basicOperations_++;
+                    table_[item][currentCapacity] = std::max(withoutItem, withItem);
+                }
+            }
+
+    knapsackResult result;
+    result.optimalVal = table_[itemCount_][capacity_];
+    result.selectedItems = reconstructItems();
+    result.basicOperations = basicOperations_;
+    return result;
+}
+
+vector<int> Traditional::reconstructItems() const {
+    vector<int> selectedItems;
+    int currentCapacity = capacity_;
+
+    for(int item = itemCount_; item >= 1; item--){
+        if(table_[item][currentCapacity] != table_[item - 1][currentCapacity]){
+            selectedItems.push_back(item);
+            currentCapacity -= weights_[item - 1];
+        }
+    }
+    reverse(selectedItems.begin(), selectedItems.end());
+    return selectedItems;
+}
+
+int MemoryBased::calculate( int item, int remainingCapacity){
+    basicOperations_++;
+
+    if(item == 0 || remainingCapacity == 0){
+        return 0;
+    }
+    if(table_[item][remainingCapacity] != -1){
+        return table_[item][remainingCapacity];
+    }
+    if (weights_[item - 1] > remainingCapacity) {
+        table_[item][remainingCapacity] = calculate(item - 1, remainingCapacity);
+    } else {
+        int withoutItem = calculate(item - 1, remainingCapacity);
+
+        int withItem = values_[item - 1] + calculate( item - 1, remainingCapacity - weights_[item - 1]);
+        basicOperations_++;
+
+        table_[item][remainingCapacity] = std::max(withoutItem, withItem);
+    }
+
+    return table_[item][remainingCapacity];
+}
+
+
+KnapsackResult MemoryBased::solve(){
+    basicOperations_ = 0;
+    calculate(itemCount_, capacity_);
+    KnapsackResult result;
+    result.optimalVal = table_[itemCount_][capacity_];
+    result.selectedItems = reconstructItems();
+    result.basicOperations = basicOperations_;
+    return result;
+}
+
+vector<int> MemoryBased::reconstructItems(){
+    vector<int> selectedItems;
+    int currentCapacity = capacity_;
+    for (int item = itemCount_; item >= 1; item--) {
+        calculate(item, currentCapacity);
+        calculate(item - 1, currentCapacity);
+
+        if (table_[item][currentCapacity] != table_[item - 1][currentCapacity]) {
+            selectedItems.push_back(item);
+            currentCapacity -= weights_[item - 1];
+        }
+    }
+    reverse(selectedItems.begin(), selectedItems.end());
+    return selectedItems;
 }

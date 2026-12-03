@@ -14,7 +14,7 @@ struct KnapsackResult {
     int optimalVal;
     vector<int> selectedItems;
     int basicOperations;
-}
+};
 
 
 
@@ -26,7 +26,7 @@ struct HashEntry{
     //use to point to next entry in same bucket
     //used when mult keys hash to same bucket
     HashEntry * next;
-}
+};
 
 class Traditional{
 public: 
@@ -76,10 +76,10 @@ class HashEfficient {
 public:
 
     HashEfficient(
-        const vector<int>& values;
-        const vector<int>& weights;
-        int capacity;
-        int bucket;
+        const vector<int>& values,
+        const vector<int>& weights,
+        int capacity,
+        int bucket
     );
 
     ~HashEfficient();
@@ -100,7 +100,7 @@ private:
 
     HashEntry* find(int item, int remainingCapacity) const;
 
-    void insert(int item, int remainingCapacity. int value);
+    void insert(int item, int remainingCapacity, int value);
 
     int calculate(int item, int remainingCapacity);
 
