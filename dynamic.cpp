@@ -85,7 +85,7 @@ KnapsackResult Traditional::solve(){
                 }
             }
 
-    knapsackResult result;
+    KnapsackResult result;
     result.optimalVal = table_[itemCount_][capacity_];
     result.selectedItems = reconstructItems();
     result.basicOperations = basicOperations_;
