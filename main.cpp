@@ -6,7 +6,7 @@
 #include <fstream>
 #include <string>
 
-using namespace;
+using namespace std;
 
 bool readCapacity(const string& filename, int& capacity);
 bool readValues(const string& filename, vector<int> &values);
@@ -66,8 +66,6 @@ for (int i = 0; i < traditionalResult.selectedItems.size(); i++) {
     cout << "}\n";
     cout << "(1a) Traditional Dynamic Programming Total Basic Ops: " << traditionalResult.basicOperations << endl << endl;
 
-    return 0;
-}
 
 MemoryBased memoryBased(values,weights,capacity);
 KnapsackResult memoryResult =memoryBased.solve();
@@ -83,6 +81,11 @@ for (int i = 0;i < memoryResult.selectedItems.size();i++) {
 cout << "}" << endl;
 
 cout << "(1b) Memory-function Dynamic Programming Total Basic Ops: "<< memoryResult.basicOperations << endl << endl;
+
+
+return 0;
+}
+
 
 bool readCapacity(const string &filename, int &capacity) {
     ifstream cap;
