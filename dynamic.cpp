@@ -84,13 +84,14 @@ KnapsackResult Traditional::solve(){
                     table_[item][currentCapacity] = std::max(withoutItem, withItem);
                 }
             }
-
+        }
     KnapsackResult result;
     result.optimalVal = table_[itemCount_][capacity_];
     result.selectedItems = reconstructItems();
     result.basicOperations = basicOperations_;
     return result;
 }
+
 
 vector<int> Traditional::reconstructItems() const {
     vector<int> selectedItems;
