@@ -6,7 +6,7 @@
 #include <fstream>
 #include <string>
 
-using namespace std;
+using namespace;
 
 bool readCapacity(const string& filename, int& capacity);
 bool readValues(const string& filename, vector<int> &values);
@@ -55,7 +55,7 @@ int main(int argc, char *argv[]){
          
 Traditional traditional(values,weights,capacity);
 KnapsackResult traditionalResult =traditional.solve();
-    cout << "(1a) Traditional Dynamic Programming Optimal value: " << max << endl;
+    cout << "(1a) Traditional Dynamic Programming Optimal value: " << traditionalResult.optimalVal << endl;
     cout << "(1a) Traditional Dynamic Programming Optimal subset: {";
 for (int i = 0; i < traditionalResult.selectedItems.size(); i++) {
     cout << traditionalResult.selectedItems[i];
