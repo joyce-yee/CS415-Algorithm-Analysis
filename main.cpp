@@ -10,8 +10,8 @@ using namespace std;
 
 bool readCapacity(const string& filename, int& capacity);
 bool readValues(const string& filename, vector<int> &values);
-int dpMax(vector<vector<int>> &dp, const vector<int> &weights, const vector<int> &values, int capacity, int &operations);
-vector<int> backtrack(const vector<vector<int>> &dp, const vector<int> &weights, int capacity);
+// int dpMax(vector<vector<int>> &dp, const vector<int> &weights, const vector<int> &values, int capacity, int &operations);
+// vector<int> backtrack(const vector<vector<int>> &dp, const vector<int> &weights, int capacity);
 int main(int argc, char *argv[]){
 
     if(argc != 2){
@@ -52,23 +52,37 @@ int main(int argc, char *argv[]){
     cout << "Knapsack capacity = " << capacity
          << ". Total number of items = " << values.size() << endl;
          
-    int operations = 0;
-    vector<vector<int>> dp(values.size() + 1, vector<int>(capacity + 1, 0));
-    int max = dpMax(dp, weights, values, capacity, operations);
-    vector<int> bestItems = backtrack(dp, weights, capacity);
+         
+Traditional traditional(values,weights,capacity);
+KnapsackResult traditionalResult =traditional.solve();
     cout << "(1a) Traditional Dynamic Programming Optimal value: " << max << endl;
     cout << "(1a) Traditional Dynamic Programming Optimal subset: {";
-    for (int i = 0; i < bestItems.size() - 1; i++) {
-        cout << bestItems[i]; 
-        if (i < bestItems.size() - 1) {
-            cout << ", ";
-        } 
+for (int i = 0; i < traditionalResult.selectedItems.size(); i++) {
+    cout << traditionalResult.selectedItems[i];
+    if (i + 1 < traditionalResult.selectedItems.size()) {
+        cout << ", ";
     }
+}
     cout << "}\n";
-    cout << "(1a) Traditional Dynamic Programming Total Basic Ops: " << operations << endl << endl;
+    cout << "(1a) Traditional Dynamic Programming Total Basic Ops: " << traditionalResult.basicOperations << endl << endl;
 
     return 0;
 }
+
+MemoryBased memoryBased(values,weights,capacity);
+KnapsackResult memoryResult =memoryBased.solve();
+cout << "(1b) Memory-function Dynamic Programming Optimal value: " << memoryResult.optimalVal<< endl;
+cout << "(1b) Memory-function Dynamic Programming Optimal subset: {";
+for (int i = 0;i < memoryResult.selectedItems.size();i++) {
+    cout << memoryResult.selectedItems[i];
+    if (i + 1 <memoryResult.selectedItems.size()) {
+        cout << ", ";
+    }
+}
+
+cout << "}" << endl;
+
+cout << "(1b) Memory-function Dynamic Programming Total Basic Ops: "<< memoryResult.basicOperations << endl << endl;
 
 bool readCapacity(const string &filename, int &capacity) {
     ifstream cap;
