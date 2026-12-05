@@ -182,6 +182,43 @@ HashEntry* HashEfficient::find(int item, int remainingCapacity) const {
     return nullptr;
 }
 
+void HashEfficient::insert(int item, int remainingCapacity, int value){
+    int bucket = hashFunction(item, remainingCapacity);
+
+    HashEntry* entry = new HashEntry{item, remainingCapacity, value, table_[bucket]};
+    table_[bucket] = entry;
+    basicOperations_++;
+}
+
+
+int HashEfficient::calculate(int item, int remainingCapacity){
+    basicOperations_++;
+    if (item == 0 || remainingCapacity == 0) {
+        return 0;
+    }
+    HashEntry* stored = find(item, remainingCapacity);
+
+    if (stored != nullptr) {
+        return stored->value;
+    }
+
+    int result;
+
+    if (weights_[item - 1] > remainingCapacity) {
+        result = calculate(item - 1, remainingCapacity);
+    }else {
+        int withoutItem = calculate(item - 1, remainingCapacity);
+
+        int withItem = values_[item - 1] +calculate(item - 1,remainingCapacity - weights_[item - 1]);
+
+        basicOperations_++;
+        result = std::max(withoutItem, withItem);
+    }
+
+    insert(item, remainingCapacity, result);
+    return result;
+}
+
 KnapsackResult HashEfficient::solve(){
 
     basicOperations_ = 0;
