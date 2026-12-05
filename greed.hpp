@@ -1,25 +1,38 @@
 #ifndef GREED_H
 #define GREED_H
-#include <iostream>
-#include <vector>
+
 #include <cstdint>
+#include <iostream>
 #include <string>
+#include <stdexcept>
+#include <vector>
 
-using namespace std;
+class Item {
+    public:
+        Item(int itemNo, float weight, float value);
 
+        int getItem() const;
+        float getWeight() const;
+        float getValue() const;
+        float getRatio() const;
 
+    private:
+    int itemNo;
+    float weight, value;
+};
 
 
 //arrange items in decending order of value-weight ratio,
 // select item in that order till out of sapce
-class GreedSort{
+class GreedSort {
 public: 
-
-
-
+    GreedSort(const std::vector<Item>& items, float capacity);
+    std::vector<int> solve();
 private:
-
-
+    std::vector<Item> items;
+    float capacity;
+    void mergeSort(int left, int right);
+    void merge(int left, int middle, int right);
 };
 
 /*
