@@ -156,3 +156,28 @@ vector<int> MemoryBased::reconstructItems(){
     reverse(selectedItems.begin(), selectedItems.end());
     return selectedItems;
 }
+
+
+int HashEfficient::hashFunction( int item, int remainingCapacity) const {
+
+    long long key = static_cast<long long>(item - 1) * capacity_ + remainingCapacity;
+
+    return static_cast<int>(key % bucketCount_);
+}
+
+HashEntry* HashEfficient::find(int item, int remainingCapacity) const {
+
+    int bucket = hashFunction(item, remainingCapacity);
+    HashEntry* current = table_[bucket];
+
+    while(current != nullptr){
+        basicOperations_++;
+
+        if(current->item == item && current->remainingCapacity == remainingCapacity){
+            return current;
+        }
+
+        current = current->next;
+    }
+    return nullptr;
+}

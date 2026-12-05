@@ -85,6 +85,8 @@ public:
     ~HashEfficient();
 
     KnapsackResult solve();
+
+    int spaceTaken() const;
 private:
 
     vector<int> values_;
