@@ -181,3 +181,36 @@ HashEntry* HashEfficient::find(int item, int remainingCapacity) const {
     }
     return nullptr;
 }
+
+KnapsackResult HashEfficient::solve(){
+
+    basicOperations_ = 0;
+    int optimalVal = calculate(itemCount_, capacity_);
+
+    KnapsackResult result;
+    result.optimalVal = optimalValue;
+    result.selectedItems = reconstructItems();
+    result.basicOperations = basicOperations_;
+    return result;
+}
+
+vector<int> HashEfficient::reconstructItems(){
+    vector<int> selectedItems;
+    int currentCapacity = capacity_;
+
+    for (int item = itemCount_; item >= 1; item--) {
+        int currentValue =calculate(item, currentCapacity);
+        int previousValue =calculate(item - 1, currentCapacity);
+
+        if (currentValue != previousValue) {
+            selectedItems.push_back(item);
+            currentCapacity -= weights_[item - 1];
+        }
+    }
+    reverse(selectedItems.begin(), selectedItems.end());
+    return selectedItems;
+}
+
+int HashEfficient::spaceTaken() const{
+    return bucketCount_;
+}

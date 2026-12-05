@@ -83,6 +83,27 @@ cout << "}" << endl;
 cout << "(1b) Memory-function Dynamic Programming Total Basic Ops: "<< memoryResult.basicOperations << endl << endl;
 
 
+HashEfficient hashEfficient(values, weights, capacity, bucketCount);
+    KnapsackResult hashResult = hashEfficient.solve();
+
+    cout << "(1c) Space-efficient Dynamic Programming Optimal value: "<< hashResult.optimalVal << endl;
+
+    cout << "(1c) Space-efficient Dynamic Programming Optimal subset: {";
+    for (int i = 0; i < static_cast<int>(hashResult.selectedItems.size()); i++) {
+
+        cout << hashResult.selectedItems[i];
+
+        if (i + 1 <static_cast<int>(hashResult.selectedItems.size())) {
+            cout << ", ";
+        }
+    }
+
+    cout << "}" << endl;
+
+    cout << "(1c) Space-efficient Dynamic Programming Total Basic Ops: "<< hashResult.basicOperations<< endl;
+
+    cout << "(1c) Space-efficient Dynamic Programming Space Taken: "<< hashEfficient.spaceTaken()<< endl << endl;
+
 return 0;
 }
 
