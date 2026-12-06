@@ -1,11 +1,18 @@
 #ifndef GREED_H
 #define GREED_H
 
+#include <cstddef>
 #include <cstdint>
 #include <iostream>
 #include <string>
 #include <stdexcept>
 #include <vector>
+
+struct KnapSackSolution {
+    float totalValue;
+    std::vector<int> itemsInSolution;
+    size_t operations;
+};
 
 class Item {
     public:
@@ -27,10 +34,12 @@ class Item {
 class GreedSort {
 public: 
     GreedSort(const std::vector<Item>& items, float capacity);
-    std::vector<int> solve();
+    KnapSackSolution solve();
+
 private:
     std::vector<Item> items;
     float capacity;
+    KnapSackSolution solution;
     void mergeSort(int left, int right);
     void merge(int left, int middle, int right);
 };

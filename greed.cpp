@@ -27,27 +27,37 @@ float Item::getRatio() const {
 }
 
 GreedSort::GreedSort(const std::vector<Item> &items, float capacity) 
-    : items(items), capacity(capacity) {}
+    : items(items), capacity(capacity) {
+        if (capacity < 0) {
+            throw std::invalid_argument("Capacity cannot be negative");
+        }
+    }
 
 KnapSackSolution GreedSort::solve() {
-    if (items.size() > 0) {
+    // Reset solution
+    solution = {0.0f, {}, 0};
+
+    // Sort array in descending order
+    if (!items.empty()) {
         mergeSort(0, items.size() - 1);
     }
 
     float remainingCapacity = capacity;
-    float totalValue = 0;
-    std::vector<int> itemsInSolution;
     
-    for (int i = 0; i < items.size(); i++) {
+    for (size_t i = 0; i < items.size(); i++) {
+        solution.operations++;
         if(items[i].getWeight() <= remainingCapacity) {
-            itemsInSolution.push_back(items[i].getItem());
+            solution.itemsInSolution.push_back(items[i].getItem());
             remainingCapacity -= items[i].getWeight();
-            totalValue += items[i].getValue();
+            solution.totalValue += items[i].getValue();
+            solution.operations += 3;
         }
         else {
             break;
         }
     }
+
+    return solution;
 }
 
 void GreedSort::mergeSort(int left, int right) {
@@ -67,9 +77,11 @@ void GreedSort::merge(int left, int middle, int right) {
     std::vector<Item> L(n1), R(n2);
     for (int i = 0; i < n1; i++) {
         L[i] = items[left + i];
+        solution.operations++;
     }
     for (int i = 0; i < n2; i++) {
         R[i] = items[middle + 1 + i];
+        solution.operations++;
     }
 
     int i = 0, j = 0;
@@ -77,6 +89,7 @@ void GreedSort::merge(int left, int middle, int right) {
 
     while (i < n1 && j < n2) {
         // Descending order
+        solution.operations++;
         if (L[i].getRatio() >= R[j].getRatio()) {
             items[k] = L[i];
             i++;
@@ -85,17 +98,20 @@ void GreedSort::merge(int left, int middle, int right) {
             items[k] = R[j];
             j++;
         }
+        solution.operations++;
         k++;
     }
 
     while (i < n1) {
         items[k] = L[i];
+        solution.operations++;
         i++;
         k++;
     }
 
     while (j < n2) {
         items[k] = R[j];
+        solution.operations++;
         j++;
         k++;
     }
