@@ -96,7 +96,7 @@ private:
     int itemCount_;
 
     vector<HashEntry*> table_;
-    mutable basicOperations_;
+    mutable int basicOperations_;
 
     int hashFunction(int item, int remainingCapacity) const;
 

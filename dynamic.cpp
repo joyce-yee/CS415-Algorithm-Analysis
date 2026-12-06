@@ -222,10 +222,10 @@ int HashEfficient::calculate(int item, int remainingCapacity){
 KnapsackResult HashEfficient::solve(){
 
     basicOperations_ = 0;
-    int optimalVal = calculate(itemCount_, capacity_);
+    int optimalValue = calculate(itemCount_, capacity_);
 
     KnapsackResult result;
-    result.optimalVal = optimalValue;
+    result.optimalValue = optimalVal;
     result.selectedItems = reconstructItems();
     result.basicOperations = basicOperations_;
     return result;
