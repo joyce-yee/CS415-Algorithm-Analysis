@@ -82,7 +82,7 @@ cout << "}" << endl;
 
 cout << "(1b) Memory-function Dynamic Programming Total Basic Ops: "<< memoryResult.basicOperations << endl << endl;
 
-
+int bucket = 1000;
 HashEfficient hashEfficient(values, weights, capacity, bucketCount);
     KnapsackResult hashResult = hashEfficient.solve();
 
