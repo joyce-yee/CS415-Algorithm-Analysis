@@ -104,7 +104,34 @@ HashEfficient hashEfficient(values, weights, capacity, bucketCount);
 
     cout << "(1c) Space-efficient Dynamic Programming Space Taken: "<< hashEfficient.spaceTaken()<< endl << endl;
 
+vector<Item> items;
+
+for( int i = 0; i < static_cast<int>(values.size()); i++){
+
+    items.emplace_back( i + 1, static_cast<float>(weights[i]), static_cast<float>(values[i])); //add new element to back of list
+}
+
+GreedSort GreedSort(items, static_cast<float>(capacity));
+KnapSackSolution sortResult = GreedSort.solve();
+
+
+cout << "(2a) Greedy Approach Optimal value: " << sortResult.totalValue << endl;
+cout << "(2a) Greedy Approach Optimal subset: {";
+
+    for (int i = 0; i < static_cast<int>(sortResult.itemsInSolution.size()); i++) {
+        cout << sortResult.itemsInSolution[i];
+
+        if (i + 1 < static_cast<int>(sortResult.itemsInSolution.size())) {
+            cout << ", ";
+        }
+    }
+
+    cout << "}" << endl;
+    cout << "(2a) Greedy Approach Total Basic Ops: " << sortResult.operations << endl << endl;
+
+    
 return 0;
+
 }
 
 
