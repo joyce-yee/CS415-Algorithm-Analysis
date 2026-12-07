@@ -3,6 +3,9 @@
 // Sort the array in descending order
 // Pick items starting at the highest value
 
+Item::Item()
+    : itemNo(-1), weight(1.0f), value(0.0f){}
+
 Item::Item(int itemNo, float weight, float value) 
     : itemNo(itemNo), weight(weight), value(value) {
     if (weight <= 0) {

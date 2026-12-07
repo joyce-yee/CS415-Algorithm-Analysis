@@ -16,6 +16,7 @@ struct KnapSackSolution {
 
 class Item {
     public:
+        Item();
         Item(int itemNo, float weight, float value);
 
         int getItem() const;
