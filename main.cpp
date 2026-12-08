@@ -55,7 +55,7 @@ int main(int argc, char *argv[]){
          
          
 ostringstream resultOutput;
-streambuf* originalOutput = cout.rdbuf(resultOutput.rdbuf());
+streambuf* originalCout = cout.rdbuf(resultOutput.rdbuf());
 
 Traditional traditional(values,weights,capacity);
 KnapsackResult traditionalResult =traditional.solve();
