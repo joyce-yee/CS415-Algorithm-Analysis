@@ -3,6 +3,14 @@
 // Sort the array in descending order
 // Pick items starting at the highest value
 
+
+Item::Item()
+    : itemNo(0),
+      weight(1.0f),
+      value(0.0f),
+{}
+
+
 Item::Item(size_t itemNo, float weight, float value) 
     : itemNo(itemNo), weight(weight), value(value) {
     if (weight <= 0) {
@@ -120,7 +128,7 @@ void GreedSort::merge(size_t left, size_t middle, size_t right) {
 }
 
 GreedHeap::GreedHeap(const std::vector<Item> &items, float capacity) 
-    : items(items), capacity(capacity), size(items.size()){
+    : items(items), size(items.size(), capacity(capacity)){
     if (capacity < 0) {
         throw std::invalid_argument("Capacity cannot be negative");
     }
@@ -132,7 +140,6 @@ KnapSackSolution GreedHeap::solve() {
     // Actual number of items before removeMax augmented value
     size = items.size();
     buildHeap();
-    int value = 0;
     float remainingCapacity = capacity;
     while(size > 0) {
         Item current = removeMax();

@@ -13,12 +13,6 @@ struct KnapSackSolution {
     size_t operations;
 };
 
-Item::Item()
-    : itemNo(0),
-      weight(1.0f),
-      value(0.0f),
-{}
-
 class Item {
     public:
         Item(size_t itemNo, float weight, float value);
