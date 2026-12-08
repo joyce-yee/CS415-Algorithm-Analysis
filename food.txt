@@ -1,0 +1,38 @@
+Croissant,47,230
+Cake,65,350
+Doughnuts,68,190
+Cookies,120,160
+Crackers,127,60
+Mars candy bar,70,230
+Peanuts,84,160
+Yogurt,88,150
+Crisps,91,150
+Ice cream,96,140
+Jellybeans,118,100
+Popcorn,154,95
+All-Bran,151,120
+Porridge/Oatmeal,209,165
+Muesli,100,170
+Sustain,112,150
+Special K,116,150
+Cornflakes,118,150
+Honeysmacks,132,130
+White bread,100,75
+French fries,116,365
+White pasta,119,220
+Brown Rice,132,250
+White rice,138,205
+Grain bread,154,85
+Whole meal bread,157,80
+Brown pasta,188,175
+Boiled Potatoes,323,150
+Lentils,133,230
+Cheese,146,115
+Eggs,150,70
+Baked beans,168,140
+Beef,176,215
+Ling fish,225,100
+Bananas,118,105
+Grapes,162,105
+Oranges,202,60
+Apples,197,95
