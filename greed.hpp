@@ -2,7 +2,6 @@
 #define GREED_H
 
 #include <cstddef>
-#include <cstdint>
 #include <iostream>
 #include <string>
 #include <stdexcept>
@@ -10,22 +9,21 @@
 
 struct KnapSackSolution {
     float totalValue;
-    std::vector<int> itemsInSolution;
+    std::vector<size_t> itemsInSolution;
     size_t operations;
 };
 
 class Item {
     public:
-        Item();
-        Item(int itemNo, float weight, float value);
+        Item(size_t itemNo, float weight, float value);
 
-        int getItem() const;
+        size_t getItem() const;
         float getWeight() const;
         float getValue() const;
         float getRatio() const;
 
     private:
-    int itemNo;
+    size_t itemNo;
     float weight, value;
 };
 
@@ -41,8 +39,10 @@ private:
     std::vector<Item> items;
     float capacity;
     KnapSackSolution solution;
-    void mergeSort(int left, int right);
-    void merge(int left, int middle, int right);
+
+    // Source GeeksForGeeks
+    void mergeSort(size_t left, size_t right);
+    void merge(size_t left, size_t middle, size_t right);
 };
 
 /*
@@ -57,13 +57,26 @@ complexity is O(n + klogn), which could be better than O(nlogn)
 in some cases (the complexity of the best sorting algorithm).
 
 */
-class GreedHeap {
+class GreedHeap {       //Source OpenDSA
 public:
+    GreedHeap(const std::vector<Item>& items, float capacity);
+    KnapSackSolution solve();
 
 private:
+    std::vector<Item> items;
+    size_t size;
+    float capacity;
+    KnapSackSolution solution;
 
+    size_t parent(size_t pos);
+    size_t leftChild(size_t pos);
+    size_t rightChild(size_t pos);
+    bool isLeaf(size_t pos);
 
-
+    void buildHeap();
+    void siftDown(size_t pos);
+    void swap(size_t pos1, size_t pos2);
+    Item removeMax();
 };
 
 
