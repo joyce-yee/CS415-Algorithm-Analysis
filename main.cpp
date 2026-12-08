@@ -5,6 +5,7 @@
 #include <vector>
 #include <fstream>
 #include <string>
+#include <sstream>
 
 using namespace std;
 
@@ -53,6 +54,9 @@ int main(int argc, char *argv[]){
          << ". Total number of items = " << values.size() << endl;
          
          
+ostringstream resultOutput;
+streambuf* originalOutput = cout.rdbuf(resultOutput.rdbuf());
+
 Traditional traditional(values,weights,capacity);
 KnapsackResult traditionalResult =traditional.solve();
     cout << "(1a) Traditional Dynamic Programming Optimal value: " << traditionalResult.optimalVal << endl;
@@ -147,6 +151,20 @@ cout << "}" << endl;
 
 cout << "(2b) Heap-based Greedy Approach Total Basic Ops: " << heapResult.operations << endl << endl;
 
+cout.rdbuf(originalCout);
+string outputFilename = filePrefix + "_o.txt";
+
+ofstream outputFile(outputFilename);
+
+    if (!outputFile.is_open()) {
+        cerr << "Could not create output file: " << outputFilename << endl;
+        return 1;
+    }
+
+outputFile << resultOutput.str();
+outputFile.close();
+cout << resultOutput.str();
+
 return 0;
 
 }
@@ -188,48 +206,48 @@ bool readValues(const string &filename, vector<int> &values) {
     return file.eof();
 }
 
-int dpMax(vector<vector<int>> &dp, const vector<int> &weights, const vector<int> &values, int capacity, int & operations) {
-    int dimension = dp.size();
-    operations = 0;
+// int dpMax(vector<vector<int>> &dp, const vector<int> &weights, const vector<int> &values, int capacity, int & operations) {
+//     int dimension = dp.size();
+//     operations = 0;
 
-    for (int item = 1; item < dimension; item++) {
-        for (int curCapacity = 1; curCapacity <= capacity; curCapacity++) {
-            // Object exceeds knapsack capacity; item is 1 idx while weight & value is 0 idx
-            if (weights[item - 1] > curCapacity) {
-                dp[item][curCapacity] = dp[item - 1][curCapacity];
-            }
-            else {
-                // Compare current value + max value with remaining capacity to max value without item
-                dp[item][curCapacity] = max(values[item - 1] + dp[item - 1][curCapacity - weights[item - 1]],
-                                            dp[item - 1][curCapacity]);
-                operations++;
-            }
-        }
-    }
-    return dp[dimension - 1][capacity];
-}
+//     for (int item = 1; item < dimension; item++) {
+//         for (int curCapacity = 1; curCapacity <= capacity; curCapacity++) {
+//             // Object exceeds knapsack capacity; item is 1 idx while weight & value is 0 idx
+//             if (weights[item - 1] > curCapacity) {
+//                 dp[item][curCapacity] = dp[item - 1][curCapacity];
+//             }
+//             else {
+//                 // Compare current value + max value with remaining capacity to max value without item
+//                 dp[item][curCapacity] = max(values[item - 1] + dp[item - 1][curCapacity - weights[item - 1]],
+//                                             dp[item - 1][curCapacity]);
+//                 operations++;
+//             }
+//         }
+//     }
+//     return dp[dimension - 1][capacity];
+// }
 
-vector<int> backtrack(const vector<vector<int>> &dp, const vector<int> &weights, int capacity){
-    int dimension = dp.size();
-    int curCapacity = capacity;
-    vector<int> bestItems;
+// vector<int> backtrack(const vector<vector<int>> &dp, const vector<int> &weights, int capacity){
+//     int dimension = dp.size();
+//     int curCapacity = capacity;
+//     vector<int> bestItems;
     
-    for (int i = dimension - 1; i > 0 && curCapacity > 0;) {
-        // Object not taken
-        if (dp[i][curCapacity] == dp[i - 1][curCapacity]) {
-            i--;
-        }
-        else {
-            curCapacity -= weights[i - 1];
-            bestItems.push_back(i);
-            i--;
-        }
+//     for (int i = dimension - 1; i > 0 && curCapacity > 0;) {
+//         // Object not taken
+//         if (dp[i][curCapacity] == dp[i - 1][curCapacity]) {
+//             i--;
+//         }
+//         else {
+//             curCapacity -= weights[i - 1];
+//             bestItems.push_back(i);
+//             i--;
+//         }
 
-    }
+//     }
 
-    int noItems = bestItems.size();
-    for (int i = 0; i < bestItems.size() / 2; i++) {
-        swap(bestItems[i], bestItems[noItems - i - 1]);
-    }
-    return bestItems;
-}
+//     int noItems = bestItems.size();
+//     for (int i = 0; i < bestItems.size() / 2; i++) {
+//         swap(bestItems[i], bestItems[noItems - i - 1]);
+//     }
+//     return bestItems;
+// }
