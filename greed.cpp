@@ -7,7 +7,7 @@
 Item::Item()
     : itemNo(0),
       weight(1.0f),
-      value(0.0f),
+      value(0.0f)
 {}
 
 
@@ -128,7 +128,7 @@ void GreedSort::merge(size_t left, size_t middle, size_t right) {
 }
 
 GreedHeap::GreedHeap(const std::vector<Item> &items, float capacity) 
-    : items(items), size(items.size(), capacity(capacity)){
+    : items(items), size(items.size()), capacity(capacity){
     if (capacity < 0) {
         throw std::invalid_argument("Capacity cannot be negative");
     }
