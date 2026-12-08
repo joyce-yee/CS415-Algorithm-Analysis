@@ -129,7 +129,24 @@ cout << "(2a) Greedy Approach Optimal subset: {";
     cout << "}" << endl;
     cout << "(2a) Greedy Approach Total Basic Ops: " << sortResult.operations << endl << endl;
 
-    
+GreedHeap greedHeap( items, static_cast<float>(capacity));
+KnapSackSolution heapResult = greedHeap.solve();
+
+cout << "(2b) Heap-based Greedy Approach Optimal value: " << heapResult.totalValue << endl;
+cout << "(2b) Heap-based Greedy Approach Optimal subset: {";
+
+for (int i = 0; i < static_cast<int>(heapResult.itemsInSolution.size()); i++) {
+    cout << heapResult.itemsInSolution[i];
+
+    if (i + 1 <static_cast<int>(heapResult.itemsInSolution.size())) {
+        cout << ", ";
+    }
+}
+
+cout << "}" << endl;
+
+cout << "(2b) Heap-based Greedy Approach Total Basic Ops: " << heapResult.operations << endl << endl;
+
 return 0;
 
 }
